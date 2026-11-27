@@ -23,6 +23,9 @@
 #   KC_CONTAINER=demo-keycloak-1 KC_REALM=bzhcamp ./demo/keycloak/apply-m2m.sh
 #
 set -euo pipefail
+# Windows / Git Bash : empêche la conversion automatique des chemins Linux
+# (/opt/keycloak/... deviendrait C:/Program Files/Git/opt/...). Sans effet sur Mac/Linux.
+export MSYS_NO_PATHCONV=1
 
 KC_CONTAINER="${KC_CONTAINER:-demo-keycloak-1}"
 KC_REALM="${KC_REALM:-bzhcamp}"
