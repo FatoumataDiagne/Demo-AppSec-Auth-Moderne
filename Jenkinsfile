@@ -96,7 +96,7 @@ pipeline {
                                         variable: 'NVD_KEY')]) {
                     dir('demo/app-springboot') {
                         sh '''
-                            mvn org.owasp:dependency-check-maven:10.0.3:check \
+                            mvn org.owasp:dependency-check-maven:12.2.2:check \
                                 -DnvdApiKey=${NVD_KEY} \
                                 -DfailBuildOnCVSS=10 \
                                 -DcveValidForHours=12 \
@@ -107,7 +107,7 @@ pipeline {
                     }
                     dir('demo/service-springboot-rest') {
                         sh '''
-                            mvn org.owasp:dependency-check-maven:10.0.3:check \
+                            mvn org.owasp:dependency-check-maven:12.2.2:check \
                                 -DnvdApiKey=${NVD_KEY} \
                                 -DfailBuildOnCVSS=10 \
                                 -DcveValidForHours=12 \
@@ -136,7 +136,7 @@ pipeline {
                 withSonarQubeEnv('SonarQube') {
                     dir('demo/app-springboot') {
                         sh '''
-                            mvn sonar:sonar \
+                            mvn org.sonarsource.scanner.maven:mvn org.sonarsource.scanner.maven:sonar-maven-plugin:4.0.0.4121:sonar \
                                 -Dsonar.projectKey=${SONAR_KEY_APP} \
                                 -Dsonar.projectName="POC Keycloak - App" \
                                 -Dsonar.java.source=17 \
@@ -146,7 +146,7 @@ pipeline {
                     }
                     dir('demo/service-springboot-rest') {
                         sh '''
-                            mvn sonar:sonar \
+                            mvn org.sonarsource.scanner.maven:mvn org.sonarsource.scanner.maven:sonar-maven-plugin:4.0.0.4121:sonar \
                                 -Dsonar.projectKey=${SONAR_KEY_SVC} \
                                 -Dsonar.projectName="POC Keycloak - Service REST" \
                                 -Dsonar.java.source=17 \
