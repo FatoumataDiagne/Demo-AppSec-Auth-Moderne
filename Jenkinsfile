@@ -144,9 +144,9 @@ pipeline {
                                 -B
                         '''
                     }
-                    dir('demo/service-springboot-rest') {
+                     dir('demo/service-springboot-rest') {
                         sh '''
-                            mvn org.sonarsource.scanner.maven:mvn org.sonarsource.scanner.maven:sonar-maven-plugin:4.0.0.4121:sonar \
+                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:4.0.0.4121:sonar \
                                 -Dsonar.projectKey=${SONAR_KEY_SVC} \
                                 -Dsonar.projectName="POC Keycloak - Service REST" \
                                 -Dsonar.java.source=17 \
